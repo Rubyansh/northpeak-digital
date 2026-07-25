@@ -9,7 +9,7 @@
     "export": "next build",
     "start": "next start",
     "lint": "next lint",
-    "deploy": "next build && gh-pages -d out --nojekyll -m \"Deploy: $(date +'%Y-%m-%d %H:%M')\""
+    "deploy": "next build && pnpm exec gh-pages -d out --nojekyll -m \"Deploy to GitHub Pages\""
   },
   "dependencies": {
     "next": "^15.2.0",
