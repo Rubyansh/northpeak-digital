@@ -2,7 +2,7 @@
 
 A responsive one-page agency website built for the **Digital Heroes Training Task**.
 
-> **Live URL:** _(add your deployed URL here)_
+> **Live URL:** `https://rubyansh.github.io/northpeak-digital/`
 >
 > **Built for [Digital Heroes Training Task](https://digitalheroesco.com)**
 > **Made by Rubyansh Chadha**
