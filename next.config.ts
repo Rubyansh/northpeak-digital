@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 import path from "path";
 
+const isProd = process.env.NODE_ENV === "production";
+
 const nextConfig: NextConfig = {
   output: "export",
-  basePath: "/northpeak-digital",
+  distDir: "dist",
+  basePath: isProd ? "/northpeak-digital" : "",
+  assetPrefix: isProd ? "/northpeak-digital" : "",
   images: {
     unoptimized: true,
   },

@@ -1,29 +1,16 @@
 @import "tailwindcss";
 
-/* ─── NorthPeak Digital — Tailwind v4 Theme ───
- * Inspired by mountain peaks: deep alpine nights, glacial teal, sunrise gold
+/* ─── RAW SIGNAL — Deconstructed Theme ───
+ * No gradients. No cards. No polish. Just signal.
+ * Designed to feel raw, uncomfortable, and intentional.
  */
 @theme {
-  --color-alpine-50: #f0f6fb;
-  --color-alpine-100: #dae8f2;
-  --color-alpine-200: #bdd4e7;
-  --color-alpine-300: #8fb8d6;
-  --color-alpine-400: #5a96c0;
-  --color-alpine-500: #3a7aa8;
-  --color-alpine-600: #2c618e;
-  --color-alpine-700: #264f74;
-  --color-alpine-800: #244361;
-  --color-alpine-900: #1a2a3d;
-  --color-alpine-950: #0b1120;
-
-  --color-glacial: #14b8a6;
-  --color-glacial-dark: #0d9488;
-
-  --color-sunrise: #f59e0b;
-  --color-sunrise-dark: #d97706;
-
-  --color-snow: #f1f5f9;
-  --color-mist: #94a3b8;
+  --color-void: #0a0a0a;
+  --color-paper: #ece4d8;
+  --color-signal: #cc3a2e;
+  --color-patina: #2e8a7a;
+  --color-ghost: #6b6b6b;
+  --color-stroke: #1a1a1a;
 
   --font-sans: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -31,56 +18,62 @@
 
 /* ─── Base Styles ─── */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
-  background-color: var(--color-alpine-950);
-  color: var(--color-snow);
+  background-color: var(--color-void);
+  color: var(--color-paper);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
-/* ─── Utility Classes ─── */
+/* ─── Noise / Grain Overlay ───
+ * Uses SVG feTurbulence filter for subtle photographic grain.
+ * Filter is defined in layout.tsx.
+ */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  filter: url("#noise");
+}
+
+/* ─── Raw Utility Classes ─── */
 .container-main {
   @apply mx-auto max-w-[1200px] px-6;
 }
 
-.section-padding {
-  @apply py-20 md:py-28;
+/* ─── Selection ─── */
+::selection {
+  background-color: var(--color-signal);
+  color: var(--color-paper);
+}
+::-moz-selection {
+  background-color: var(--color-signal);
+  color: var(--color-paper);
 }
 
-/* Glow effect for accent elements */
-.glow-teal {
-  box-shadow: 0 0 30px rgba(20, 184, 166, 0.15);
-}
-
-.glow-gold {
-  box-shadow: 0 0 30px rgba(245, 158, 11, 0.15);
-}
-
-/* Focus styles for accessibility */
+/* ─── Focus ─── */
 :focus-visible {
-  @apply outline-2 outline-offset-2 outline-glacial;
+  @apply outline outline-1 outline-offset-2 outline-signal;
 }
 
-/* Skip-to-content link (visually hidden until focused) */
-.skip-link {
-  @apply absolute -top-10 left-4 z-50 rounded-b-lg bg-glacial px-4 py-2 text-sm font-medium text-alpine-950 transition-all focus:top-0;
-}
-
-/* Custom scrollbar */
+/* ─── Custom Scrollbar ─── */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-alpine-950);
+  background: var(--color-void);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-alpine-700);
-  border-radius: 4px;
+  background: var(--color-stroke);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-alpine-600);
+  background: var(--color-ghost);
 }
