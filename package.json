@@ -2,6 +2,7 @@
   "name": "northpeak-digital",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@11.9.0",
   "description": "NorthPeak Digital — Agency landing page built for Digital Heroes Training Task",
   "scripts": {
     "dev": "next dev",
